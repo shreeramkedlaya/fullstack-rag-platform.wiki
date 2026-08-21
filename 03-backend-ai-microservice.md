@@ -1,7 +1,7 @@
 # 🧠 AI Microservice (FastAPI)
 
-## Architecture Overview
-The AI Microservice runs independently on port 8001. It handles all document ingestion and RAG (Retrieval-Augmented Generation) logic.
+## Architecture & Security
+The AI Microservice runs independently on port 8001. However, it is **not** exposed directly to the frontend. All traffic is routed through the Django `ai_gateway`, which authenticates the user. The microservice secures itself by requiring an `X-Internal-Auth` header that must match the internal environment API key.
 
 ## 1. Document Ingestion Flow (`/chat/ingest`)
 - **Action**: User uploads a PDF.

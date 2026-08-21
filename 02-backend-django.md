@@ -14,3 +14,7 @@ The most complete feature module with sub-packages, a service layer, and session
 Standard Django apps utilizing DRF.
 - **NotesCRUD**: Stores notes in `notesapp_db`. Uses `NotesCRUDDirectAPIView`.
 - **Tasks**: Stores tasks in `task_management_db`. Uses `TaskCRUDAPIView`.
+
+## AI Gateway App
+- **`ai_gateway`**: Acts as a reverse proxy to the standalone AI Microservice on port 8001.
+- Validates the Django session/token, injects the user's email and a hardcoded `INTERNAL_MICROSERVICE_KEY`, and forwards the request via Python's `requests` library.

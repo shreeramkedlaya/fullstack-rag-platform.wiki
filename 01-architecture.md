@@ -6,7 +6,7 @@ This project uses an advanced **Microservice Architecture** featuring a decouple
 - **Framework:** Django 5.0 + Django REST Framework (DRF)
 - **Database:** MySQL (Configured for multiple databases using a custom DB router) + Redis (Session Store & Caching)
 - **Authentication:** Hybrid **Opaque Token Pattern**. Long-lived JWT Refresh Tokens are locked in Redis, while short-lived `access_token` and `transaction_id` pointers are sent as secure `HttpOnly` cookies. Enforces a strict 3-device FIFO concurrency limit.
-- **Microservice Proxy:** Acts as a secure API Gateway. Authenticates requests natively, then securely proxies AI-related endpoints over to the FastAPI microservice.
+- **Microservice Proxy (AI Gateway):** Acts as a secure API Gateway for the AI Microservice. It natively authenticates requests using Django sessions/JWT, attaches a secure `X-Internal-Auth` API key, and proxies the request to the FastAPI service to ensure only Django can access it.
 
 ## 2. AI Microservice (FastAPI)
 - **Framework:** FastAPI
